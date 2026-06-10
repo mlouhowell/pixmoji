@@ -124,9 +124,7 @@ export default function App() {
           <Palette
             palette={store.palette}
             activeSlot={activeSlot}
-            tool={tool}
             onSelectSlot={selectSlot}
-            onSelectEraser={() => setTool(TOOLS.ERASER)}
             onChangeColor={store.setPaletteColor}
             onAddColor={handleAddColor}
             onRemoveColor={store.removeColor}
