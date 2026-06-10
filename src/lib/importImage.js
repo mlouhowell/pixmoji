@@ -95,10 +95,21 @@ export function imageToPixels(
   })
   const fillIdx = rgb.map((_, i) => i).filter((i) => !blackOutline || i !== outlineIdx)
 
-  // Estimate the background color from the four corner cells that are opaque.
+  // Estimate the background color from the corners of the *drawn image region*
+  // (not the canvas), so a neutral backdrop is detected even when the image is
+  // letterboxed and the canvas corners are transparent.
   let bg = null
   if (removeBackground) {
-    const corners = [0, size - 1, size * (size - 1), size * size - 1]
+    const x0 = Math.max(0, Math.floor((size - dw) / 2))
+    const y0 = Math.max(0, Math.floor((size - dh) / 2))
+    const x1 = Math.min(size - 1, Math.ceil((size + dw) / 2) - 1)
+    const y1 = Math.min(size - 1, Math.ceil((size + dh) / 2) - 1)
+    const corners = [
+      y0 * size + x0,
+      y0 * size + x1,
+      y1 * size + x0,
+      y1 * size + x1,
+    ]
     const acc = [0, 0, 0]
     let count = 0
     for (const i of corners) {
